@@ -1,0 +1,10 @@
+# Exclude build artifacts
+build/
+.dart_tool/
+.idea/
+
+# Exclude local preview files
+liquid_glass_navbar_preview.html
+
+# Exclude lock files (optional for packages, but common)
+pubspec.lock

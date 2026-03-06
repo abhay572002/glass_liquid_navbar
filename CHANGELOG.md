@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.1.0
+
+- 🚀 Initial release
+- ✨ iOS 26-inspired frosted glass pill navigation bar
+- 🌊 Spring-physics liquid morphing indicator with blob stretch
+- 💫 Per-icon bounce animation on selection
+- 🔵 Ripple tap feedback
+- 🏷️ Animated labels with proximity-based colour blending
+- 🔴 Badge support (dot and count)
+- 🎨 `LiquidGlassTheme` with light & dark factory presets
+- 📱 Full safe-area & `extendBody` support
+- ♿ Semantic labels for accessibility

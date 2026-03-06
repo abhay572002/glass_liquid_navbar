@@ -1,0 +1,29 @@
+name: glass_liquid_navbar
+description: >
+  A stunning iOS 26-inspired liquid glass bottom navigation bar for Flutter.
+  Features buttery-smooth animations, real-time blur, frosted glass morphism,
+  and fluid liquid transitions between tabs.
+version: 0.1.0
+homepage: https://github.com/abhay572002/glass_liquid_navbar
+repository: https://github.com/abhay572002/glass_liquid_navbar
+issue_tracker: https://github.com/abhay572002/glass_liquid_navbar/issues
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+  # No assets required — all rendering is done via CustomPainter & shaders

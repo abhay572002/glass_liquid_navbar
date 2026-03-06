@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Liquid Glass Navbar — Preview</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    background: #000;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── Animated background ──────────────────────────────── */
+  .bg {
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, #0f1a3a 0%, #000 70%);
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.45;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .blob-1 { width: 420px; height: 420px; background: #0A4AFF; top: -80px; left: -60px; animation-delay: 0s; }
+  .blob-2 { width: 340px; height: 340px; background: #7B2FFF; top: 40px; right: -40px; animation-delay: -4s; }
+  .blob-3 { width: 380px; height: 380px; background: #00C2FF; bottom: 20px; left: 20%; animation-delay: -8s; }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(30px, 20px) scale(1.08); }
+  }
+
+  /* ── Phone frame ──────────────────────────────────────── */
+  .phone {
+    position: relative;
+    width: 375px;
+    height: 720px;
+    border-radius: 50px;
+    background: linear-gradient(160deg, #1a1a2e 0%, #0d0d1a 100%);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    box-shadow:
+      0 40px 120px rgba(0,0,0,0.8),
+      0 0 0 8px rgba(255,255,255,0.04),
+      inset 0 1px 0 rgba(255,255,255,0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    z-index: 1;
+  }
+
+  /* ── Page content ─────────────────────────────────────── */
+  .page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    transition: opacity .25s ease, transform .3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .page.exit {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  .page-icon {
+    font-size: 72px;
+    filter: drop-shadow(0 0 30px currentColor);
+  }
+  .page-title {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--page-color);
+    text-shadow: 0 0 40px var(--page-color);
+  }
+  .page-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.3px;
+  }
+
+  /* ── Navbar slot ──────────────────────────────────────── */
+  .navbar-slot {
+    padding: 0 16px 28px;
+    position: relative;
+  }
+
+  /* ── Glass pill ───────────────────────────────────────── */
+  .glass-pill {
+    position: relative;
+    height: 72px;
+    border-radius: 36px;
+    overflow: hidden;
+    /* The actual frosted glass */
+    background: rgba(255,255,255,0.08);
+    border: 1.2px solid rgba(255,255,255,0.22);
+    box-shadow:
+      0 8px 40px rgba(0,0,0,0.4),
+      inset 0 1px 0 rgba(255,255,255,0.18),
+      inset 0 -1px 0 rgba(255,255,255,0.06);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    display: flex;
+    align-items: center;
+  }
+
+  /* Specular top shine */
+  .glass-pill::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 50%;
+    border-radius: 36px 36px 0 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* ── Liquid indicator blob ────────────────────────────── */
+  .indicator {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 52px;
+    border-radius: 26px;
+    background: radial-gradient(ellipse at 35% 35%,
+      rgba(255,255,255,0.35) 0%,
+      rgba(255,255,255,0.12) 60%,
+      rgba(255,255,255,0.04) 100%);
+    border: 1px solid rgba(255,255,255,0.28);
+    box-shadow:
+      0 0 20px rgba(255,255,255,0.15),
+      inset 0 1px 0 rgba(255,255,255,0.4);
+    transition: none; /* controlled by JS */
+    pointer-events: none;
+    z-index: 1;
+    will-change: left, width, transform;
+  }
+  /* Inner shine */
+  .indicator::after {
+    content: '';
+    position: absolute;
+    top: 4px; left: 6px;
+    width: 45%; height: 38%;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.22);
+    filter: blur(3px);
+  }
+
+  /* ── Tab buttons ──────────────────────────────────────── */
+  .tabs {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: 100%;
+    height: 100%;
+  }
+  .tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    transition: transform .15s ease;
+  }
+  .tab:active { transform: scale(0.9); }
+
+  .tab-icon {
+    font-size: 22px;
+    transition: filter .3s ease, transform .35s cubic-bezier(0.34,1.56,0.64,1);
+    filter: brightness(0.55);
+    will-change: transform, filter;
+  }
+  .tab-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.15px;
+    color: rgba(255,255,255,0.45);
+    transition: color .25s ease, opacity .25s ease;
+    opacity: 0.7;
+  }
+
+  .tab.active .tab-icon { filter: brightness(1) drop-shadow(0 0 6px rgba(255,255,255,0.6)); }
+  .tab.active .tab-label { color: rgba(255,255,255,0.95); opacity: 1; }
+
+  /* Badge */
+  .badge {
+    position: absolute;
+    top: 8px;
+    right: calc(50% - 18px);
+    min-width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    background: #FF3B30;
+    color: #fff;
+    font-size: 7.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+    border: 1.5px solid #000;
+    animation: badgePop .3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes badgePop {
+    from { transform: scale(0); }
+    to   { transform: scale(1); }
+  }
+
+  /* ── Ripple ───────────────────────────────────────────── */
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    transform: scale(0);
+    animation: rippleOut .55s ease-out forwards;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes rippleOut {
+    to { transform: scale(3.5); opacity: 0; }
+  }
+
+  /* ── Caption ──────────────────────────────────────────── */
+  .caption {
+    position: relative;
+    z-index: 1;
+    margin-top: 28px;
+    text-align: center;
+    color: rgba(255,255,255,0.3);
+    font-size: 11px;
+    letter-spacing: 0.4px;
+  }
+  .caption span { color: rgba(255,255,255,0.6); }
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<div class="phone">
+  <!-- Page content -->
+  <div class="page" id="page">
+    <div class="page-icon" id="pageIcon">🏠</div>
+    <div class="page-title" id="pageTitle">Home</div>
+    <div class="page-sub">Liquid Glass Navigation</div>
+  </div>
+
+  <!-- Glass navbar -->
+  <div class="navbar-slot">
+    <div class="glass-pill" id="pill">
+      <div class="indicator" id="indicator"></div>
+      <div class="tabs" id="tabs"></div>
+    </div>
+  </div>
+</div>
+
+<div class="caption">Tap tabs to feel the <span>liquid spring animation</span></div>
+
+<script>
+const TABS = [
+  { icon: '🏠', label: 'Home',    color: '#0A84FF', emoji: '🏠' },
+  { icon: '🔍', label: 'Search',  color: '#30D158', emoji: '🔍' },
+  { icon: '➕', label: 'Create',  color: '#FF9F0A', emoji: '✨', badge: null },
+  { icon: '🔔', label: 'Alerts',  color: '#FF453A', emoji: '🔔', badge: 3 },
+  { icon: '👤', label: 'Profile', color: '#BF5AF2', emoji: '👤' },
+];
+
+let current = 0;
+let animationId = null;
+
+const pill    = document.getElementById('pill');
+const tabsEl  = document.getElementById('tabs');
+const indicator = document.getElementById('indicator');
+const pageEl  = document.getElementById('page');
+const pageIcon  = document.getElementById('pageIcon');
+const pageTitle = document.getElementById('pageTitle');
+
+// ── Build tabs ────────────────────────────────────────────
+TABS.forEach((t, i) => {
+  const tab = document.createElement('div');
+  tab.className = 'tab' + (i === 0 ? ' active' : '');
+  tab.setAttribute('role', 'button');
+  tab.setAttribute('aria-label', t.label);
+  tab.style.position = 'relative';
+  tab.innerHTML = `
+    <span class="tab-icon">${t.icon}</span>
+    <span class="tab-label">${t.label}</span>
+    ${t.badge != null ? `<span class="badge">${t.badge || ''}</span>` : ''}
+  `;
+  tab.addEventListener('click', (e) => selectTab(i, e));
+  tabsEl.appendChild(tab);
+});
+
+// ── Indicator sizing ─────────────────────────────────────
+function slotInfo() {
+  const pillW = pill.clientWidth;
+  const slotW = pillW / TABS.length;
+  return { pillW, slotW };
+}
+
+function indicatorRect(idx) {
+  const { slotW } = slotInfo();
+  const w = slotW * 0.76;
+  const left = slotW * idx + (slotW - w) / 2;
+  return { left, width: w };
+}
+
+// Spring interpolation (approximated with JS)
+// We do a custom JS spring for smooth liquid stretch
+let springPos = 0;      // current visual position (fractional index)
+let springVel = 0;      // velocity
+let targetPos = 0;
+const STIFFNESS = 220;
+const DAMPING   = 22;
+const MASS      = 1;
+
+function tick(ts) {
+  const { slotW } = slotInfo();
+
+  // Spring step (Euler integration, ~60fps)
+  const dt = 1 / 60;
+  const force = -STIFFNESS * (springPos - targetPos) - DAMPING * springVel;
+  springVel += (force / MASS) * dt;
+  springPos += springVel * dt;
+
+  // Stretch blob in travel direction
+  const travel = targetPos - springPos;
+  const speed  = Math.abs(springVel);
+  const stretch = 1 + Math.min(speed * 0.012, 0.4);
+  const squeeze = 1 - Math.min(speed * 0.005, 0.18);
+
+  const { width: baseW } = indicatorRect(0);
+  const cx = slotW * springPos + slotW / 2;
+  const w  = baseW * stretch;
+  const left = cx - w / 2;
+
+  indicator.style.left  = left + 'px';
+  indicator.style.width = w + 'px';
+  indicator.style.transform = `translateY(-50%) scaleY(${squeeze})`;
+
+  // Continue until settled
+  if (Math.abs(springPos - targetPos) > 0.001 || Math.abs(springVel) > 0.001) {
+    animationId = requestAnimationFrame(tick);
+  } else {
+    springPos = targetPos;
+    springVel = 0;
+    const r = indicatorRect(Math.round(targetPos));
+    indicator.style.left  = r.left + 'px';
+    indicator.style.width = r.width + 'px';
+    indicator.style.transform = 'translateY(-50%) scaleY(1)';
+  }
+}
+
+function startSpring(to) {
+  targetPos = to;
+  if (animationId) cancelAnimationFrame(animationId);
+  animationId = requestAnimationFrame(tick);
+}
+
+// ── Select tab ────────────────────────────────────────────
+function selectTab(i, event) {
+  if (i === current) return;
+  const prev = current;
+  current = i;
+
+  // Update tab classes
+  tabsEl.querySelectorAll('.tab').forEach((t, idx) => {
+    t.classList.toggle('active', idx === i);
+  });
+
+  // Bounce selected icon
+  const icon = tabsEl.querySelectorAll('.tab-icon')[i];
+  icon.style.transition = 'none';
+  icon.style.transform = 'scale(1.28)';
+  setTimeout(() => {
+    icon.style.transition = 'transform .4s cubic-bezier(0.34,1.56,0.64,1), filter .3s ease';
+    icon.style.transform = 'scale(1)';
+  }, 20);
+
+  // Ripple
+  if (event) {
+    const tabEl = tabsEl.querySelectorAll('.tab')[i];
+    const rect  = tabEl.getBoundingClientRect();
+    const rip   = document.createElement('div');
+    const size  = 36;
+    rip.className = 'ripple';
+    rip.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${rect.left - pill.getBoundingClientRect().left + (rect.width - size) / 2}px;
+      top:${(72 - size) / 2}px;
+    `;
+    pill.appendChild(rip);
+    setTimeout(() => rip.remove(), 600);
+  }
+
+  // Page transition
+  pageEl.classList.add('exit');
+  setTimeout(() => {
+    const t = TABS[i];
+    pageEl.style.setProperty('--page-color', t.color);
+    pageIcon.textContent  = t.emoji;
+    pageTitle.textContent = t.label;
+    pageTitle.style.color = t.color;
+    pageIcon.style.color  = t.color;
+    pageEl.classList.remove('exit');
+  }, 220);
+
+  // Spring-physics indicator
+  startSpring(i);
+}
+
+// ── Init ──────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  // Set initial page color
+  pageEl.style.setProperty('--page-color', TABS[0].color);
+  pageTitle.style.color = TABS[0].color;
+
+  // Set initial indicator position
+  const r = indicatorRect(0);
+  indicator.style.left  = r.left + 'px';
+  indicator.style.width = r.width + 'px';
+  indicator.style.transform = 'translateY(-50%) scaleY(1)';
+  springPos = 0;
+});
+
+window.addEventListener('resize', () => {
+  const r = indicatorRect(current);
+  indicator.style.left  = r.left + 'px';
+  indicator.style.width = r.width + 'px';
+});
+</script>
+</body>
+</html>
