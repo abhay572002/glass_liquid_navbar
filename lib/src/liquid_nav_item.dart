@@ -1,11 +1,13 @@
 import 'package:flutter/widgets.dart';
+import 'liquid_glass_navbar.dart';
 
 /// A single navigation destination in [LiquidGlassNavbar].
 ///
 /// Provide either [icon] (an [IconData]) or a fully custom [customIcon] widget.
 /// The [label] is displayed below the icon when the item is selected and
-/// [showLabels] is enabled on the navbar.
+/// [LiquidGlassNavbar.showLabels] is enabled on the navbar.
 class LiquidNavItem {
+  /// Creates a navigation item.
   const LiquidNavItem({
     this.icon,
     this.customIcon,
@@ -28,5 +30,8 @@ class LiquidNavItem {
   final String label;
 
   /// Optional badge count. Use 0 to show a dot, positive int for a number.
+  ///
+  /// `0` shows a simple dot.
+  /// `null` hides the badge.
   final int? badge;
 }

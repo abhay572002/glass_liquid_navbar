@@ -115,7 +115,7 @@ class _PageContent extends StatelessWidget {
           center: const Alignment(0, -0.3),
           radius: 1.1,
           colors: [
-            color.withOpacity(0.25),
+            color.withValues(alpha: 0.25),
             Colors.black,
           ],
         ),
@@ -139,7 +139,7 @@ class _PageContent extends StatelessWidget {
             Text(
               'Liquid Glass Navigation',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.4),
+                color: Colors.white.withValues(alpha: 0.4),
                 fontSize: 14,
               ),
             ),

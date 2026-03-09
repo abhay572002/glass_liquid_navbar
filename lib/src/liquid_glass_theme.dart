@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
-/// Visual configuration for [LiquidGlassNavbar].
+/// Visual configuration for the navbar.
 ///
 /// All fields have opinionated iOS 26–style defaults so you can drop in the
 /// widget with zero configuration and still get a beautiful result.
 class LiquidGlassTheme {
+  /// Creates a [LiquidGlassTheme] with default iOS 26 styling.
   const LiquidGlassTheme({
     this.glassColor = const Color(0x28FFFFFF),
     this.glassBorderColor = const Color(0x40FFFFFF),
@@ -79,14 +80,21 @@ class LiquidGlassTheme {
 
   // ── Shadow ───────────────────────────────────────────────────────────────────
 
+  /// The shadow color.
   final Color shadowColor;
+
+  /// The shadow blur radius.
   final double shadowBlurRadius;
+
+  /// The shadow offset.
   final Offset shadowOffset;
 
   // ── Specular highlight ───────────────────────────────────────────────────────
 
   /// Paints a subtle top-edge sheen for extra glass realism.
   final bool enableSpecularHighlight;
+
+  /// The opacity of the specular highlight.
   final double specularHighlightOpacity;
 
   /// Creates a dark-mode variant with deeper glass tinting.
@@ -130,6 +138,7 @@ class LiquidGlassTheme {
         enableSpecularHighlight = enableSpecularHighlight,
         specularHighlightOpacity = specularHighlightOpacity;
 
+  /// Creates a copy of this theme with the given fields replaced.
   LiquidGlassTheme copyWith({
     Color? glassColor,
     Color? glassBorderColor,

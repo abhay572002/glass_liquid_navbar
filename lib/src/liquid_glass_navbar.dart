@@ -292,7 +292,7 @@ class _GlassPill extends StatelessWidget {
           ),
           // Inner specular glow
           BoxShadow(
-            color: Colors.white.withOpacity(0.04),
+            color: Colors.white.withValues(alpha: 0.04),
             blurRadius: 1,
             spreadRadius: 1,
             offset: const Offset(0, -1),
@@ -349,8 +349,8 @@ class _GlassPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Colors.white.withOpacity(theme.specularHighlightOpacity),
-            Colors.white.withOpacity(0.0),
+            Colors.white.withValues(alpha: theme.specularHighlightOpacity),
+            Colors.white.withValues(alpha: 0.0),
           ],
           stops: const [0.0, 0.4],
         ).createShader(Offset.zero & size);
@@ -442,7 +442,7 @@ class _LiquidIndicatorPainter extends CustomPainter {
     final glowPaint = Paint()
       ..maskFilter = MaskFilter.blur(
           BlurStyle.normal, theme.indicatorBlur * (0.5 + wobble * 0.5))
-      ..color = theme.indicatorColor.withOpacity(0.5);
+      ..color = theme.indicatorColor.withValues(alpha: 0.5);
     canvas.drawOval(
         Rect.fromCenter(
             center: Offset(cx, cy), width: w * 1.3, height: h * 1.3),
@@ -454,7 +454,7 @@ class _LiquidIndicatorPainter extends CustomPainter {
         center: const Alignment(-0.3, -0.4),
         radius: 0.8,
         colors: [
-          Colors.white.withOpacity(0.30),
+          Colors.white.withValues(alpha: 0.30),
           theme.indicatorColor,
         ],
       ).createShader(rect)
@@ -470,8 +470,8 @@ class _LiquidIndicatorPainter extends CustomPainter {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          Colors.white.withOpacity(0.35),
-          Colors.white.withOpacity(0.0),
+          Colors.white.withValues(alpha: 0.35),
+          Colors.white.withValues(alpha: 0.0),
         ],
         stops: const [0.0, 0.5],
       ).createShader(rect);
@@ -632,7 +632,7 @@ class _RippleCircle extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: color.withOpacity(opacity),
+        color: color.withValues(alpha: opacity),
       ),
     );
   }
