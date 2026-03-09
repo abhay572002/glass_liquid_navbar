@@ -11,7 +11,18 @@ class LiquidGlassDemo extends StatelessWidget {
     return MaterialApp(
       title: 'Liquid Glass Navbar Demo',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(brightness: Brightness.dark),
+      // Force a theme or use system
+      themeMode: ThemeMode.system, 
+      theme: ThemeData(
+        brightness: Brightness.light,
+        useMaterial3: true,
+        scaffoldBackgroundColor: const Color(0xFFF2F2F7),
+      ),
+      darkTheme: ThemeData(
+        brightness: Brightness.dark,
+        useMaterial3: true,
+        scaffoldBackgroundColor: Colors.black,
+      ),
       home: const _DemoPage(),
     );
   }
@@ -26,46 +37,22 @@ class _DemoPage extends StatefulWidget {
 
 class _DemoPageState extends State<_DemoPage> {
   int _currentIndex = 0;
-
-  static const _pages = [
-    _PageContent(title: 'Home', icon: Icons.home_rounded, color: Color(0xFF0A84FF)),
-    _PageContent(title: 'Search', icon: Icons.search_rounded, color: Color(0xFF30D158)),
-    _PageContent(title: 'Create', icon: Icons.add_circle_rounded, color: Color(0xFFFF9F0A)),
-    _PageContent(title: 'Alerts', icon: Icons.notifications_rounded, color: Color(0xFFFF453A)),
-    _PageContent(title: 'Profile', icon: Icons.person_rounded, color: Color(0xFFBF5AF2)),
-  ];
+  bool _isFullWidth = false; 
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBody: true, // ← Makes content bleed under the floating bar
-      body: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 300),
-        transitionBuilder: (child, anim) => FadeTransition(
-          opacity: anim,
-          child: SlideTransition(
-            position: Tween<Offset>(
-              begin: const Offset(0, 0.04),
-              end: Offset.zero,
-            ).animate(CurvedAnimation(parent: anim, curve: Curves.easeOut)),
-            child: child,
-          ),
-        ),
-        child: _pages[_currentIndex],
-      ),
+      extendBody: true,
+      body: _PageContent(index: _currentIndex),
       bottomNavigationBar: LiquidGlassNavbar(
         currentIndex: _currentIndex,
         onTap: (i) => setState(() => _currentIndex = i),
+        isFullWidth: _isFullWidth,
         showLabels: true,
-        theme: const LiquidGlassTheme(
-          glassBlur: 28,
-          pillHeight: 72,
-          borderRadius: 34,
-        ),
+        // No explicit theme passed -> Auto-detects Light/Dark from context
         items: const [
           LiquidNavItem(
-            icon: Icons.home_outlined,
-            activeIcon: Icons.home_rounded,
+            icon: Icons.home_rounded,
             label: 'Home',
           ),
           LiquidNavItem(
@@ -73,21 +60,16 @@ class _DemoPageState extends State<_DemoPage> {
             label: 'Search',
           ),
           LiquidNavItem(
-            icon: Icons.add_circle_outline_rounded,
-            activeIcon: Icons.add_circle_rounded,
-            label: 'Create',
-            badge: 0,
+            icon: Icons.add_rounded,
+            label: 'New',
           ),
           LiquidNavItem(
-            icon: Icons.notifications_outlined,
-            activeIcon: Icons.notifications_rounded,
-            label: 'Alerts',
-            badge: 3,
+            icon: Icons.radio_rounded,
+            label: 'Radio',
           ),
           LiquidNavItem(
-            icon: Icons.person_outline_rounded,
-            activeIcon: Icons.person_rounded,
-            label: 'Profile',
+            icon: Icons.library_music_rounded,
+            label: 'Library',
           ),
         ],
       ),
@@ -96,55 +78,46 @@ class _DemoPageState extends State<_DemoPage> {
 }
 
 class _PageContent extends StatelessWidget {
-  const _PageContent({
-    required this.title,
-    required this.icon,
-    required this.color,
-  });
-
-  final String title;
-  final IconData icon;
-  final Color color;
+  const _PageContent({required this.index});
+  final int index;
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final color = [
+      Colors.blue,
+      Colors.green,
+      Colors.orange,
+      Colors.pink,
+      Colors.purple
+    ][index];
+
     return Container(
-      key: ValueKey(title),
-      decoration: BoxDecoration(
-        gradient: RadialGradient(
-          center: const Alignment(0, -0.3),
-          radius: 1.1,
-          colors: [
-            color.withValues(alpha: 0.25),
-            Colors.black,
-          ],
-        ),
-      ),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 72, color: color),
-            const SizedBox(height: 16),
-            Text(
-              title,
-              style: TextStyle(
-                color: color,
-                fontSize: 32,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.5,
-              ),
+      color: isDark ? Colors.black : const Color(0xFFF2F2F7),
+      child: ListView.builder(
+        padding: const EdgeInsets.fromLTRB(20, 80, 20, 120),
+        itemCount: 20,
+        itemBuilder: (context, i) {
+          return Container(
+            margin: const EdgeInsets.only(bottom: 16),
+            height: 100,
+            decoration: BoxDecoration(
+              color: isDark ? Colors.white.withOpacity(0.05) : Colors.white,
+              borderRadius: BorderRadius.circular(24),
             ),
-            const SizedBox(height: 8),
-            Text(
-              'Liquid Glass Navigation',
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.4),
-                fontSize: 14,
-              ),
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(20),
+              leading: Icon(Icons.star_rounded, color: color, size: 32),
+              title: Text('List Item #$i', 
+                style: TextStyle(
+                  color: isDark ? Colors.white : Colors.black,
+                  fontWeight: FontWeight.bold
+                )),
+              subtitle: Text('Scroll to see glass transparency',
+                style: TextStyle(color: isDark ? Colors.white54 : Colors.black54)),
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
