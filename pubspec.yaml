@@ -2,7 +2,7 @@ name: glass_liquid_navbar
 description: >
   A stunning iOS 26-inspired liquid glass bottom navigation bar with 
   buttery-smooth animations and frosted glass morphism for Flutter.
-version: 0.1.2
+version: 0.2.0
 homepage: https://github.com/abhay572002/glass_liquid_navbar
 repository: https://github.com/abhay572002/glass_liquid_navbar
 issue_tracker: https://github.com/abhay572002/glass_liquid_navbar/issues

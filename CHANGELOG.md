@@ -1,27 +1,9 @@
-# Changelog
+## 0.2.0
 
-## 0.1.2
-
-- ✨ Added `LiquidGlassTheme.light()` factory for better support of light-themed apps
-- 🌓 Updated HTML preview with a theme toggle (Dark/Light mode)
-- 📝 Improved documentation and code comments
-
-## 0.1.1
-
-- ✨ Added missing dartdoc for better pub.dev score
-- 🚀 Modernized code to use `.withValues()` instead of deprecated `.withOpacity()`
-- 📝 Shortened package description for better formatting on pub.dev
-- 🛠️ Fixed ambiguous re-export of `LiquidGlassNavbar`
-
-## 0.1.0
-
-- 🚀 Initial release
-- ✨ iOS 26-inspired frosted glass pill navigation bar
-- 🌊 Spring-physics liquid morphing indicator with blob stretch
-- 💫 Per-icon bounce animation on selection
-- 🔵 Ripple tap feedback
-- 🏷️ Animated labels with proximity-based colour blending
-- 🔴 Badge support (dot and count)
-- 🎨 `LiquidGlassTheme` with light & dark factory presets
-- 📱 Full safe-area & `extendBody` support
-- ♿ Semantic labels for accessibility
+*   **iOS 26 Liquid Glass Refinement:** Significant improvements to the frosted glass effect.
+*   **Ultra-Transparency:** Pushed glass transparency to the absolute limit (3% opacity) for a premium look.
+*   **Smoother Transitions:** Replaced spring physics with an ultra-smooth Quintic-like curve for indicator movement.
+*   **Smart Theme Auto-Detection:** Navbar now automatically detects and switches between Dark and Light modes based on the system theme.
+*   **Refined Indicator:** Simplified the active indicator into a soft, diffuse pill with a gentle outer glow.
+*   **Performance:** Removed unnecessary animations (ripples/wobbles) for a cleaner, faster experience.
+*   **Modern Example:** Updated the example app with a high-quality, colorful UI showcasing the transparency.

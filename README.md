@@ -2,34 +2,35 @@
 
 [![Pub Version](https://img.shields.io/pub/v/glass_liquid_navbar)](https://pub.dev/packages/glass_liquid_navbar)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Demo](https://img.shields.io/badge/Live-Interactive_Demo-FF69B4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://abhay572002.github.io/glass_liquid_navbar/liquid_glass_navbar_preview.html)
 
 > **iOS 26-inspired liquid glass bottom navigation for Flutter.**
-> Buttery-smooth spring physics, real backdrop blur, and a morphing liquid indicator.
+> Ultra-smooth quintic transitions, real backdrop blur, and automatic theme detection.
 
 ---
 
-## 🔗 Live Interactive Preview
-**[Click here to try the Live Demo in your browser!](https://abhay572002.github.io/glass_liquid_navbar/liquid_glass_navbar_preview.html)**  
-*Includes Light/Dark mode toggle and real spring-physics simulation.*
+## ✨ New in 0.2.0
+- 🌊 **Ultra-Transparency:** Pushed glass to 3% opacity for a true "Liquid" look.
+- 🚀 **Quintic Smoothness:** High-end iOS friction-based sliding animations.
+- 🌓 **Auto-Theme:** Automatically detects and switches between Dark and Light modes.
+- 💎 **Refined Visuals:** Soft diffuse indicators with realistic specular highlights.
 
 ---
 
 ## 🖼️ Visuals
 
-| Light Mode | Dark Mode | Liquid Transition |
+| Light Mode | Dark Mode | Smooth Transition |
 | :---: | :---: | :---: |
-| ![Light Preview](https://raw.githubusercontent.com/abhay572002/glass_liquid_navbar/main/art/light_preview.png) | ![Dark Preview](https://raw.githubusercontent.com/abhay572002/glass_liquid_navbar/main/art/dark_preview.png) | ![Liquid Animation](https://raw.githubusercontent.com/abhay572002/glass_liquid_navbar/main/art/liquid_anim.gif) |
+| ![Light Preview](https://raw.githubusercontent.com/abhay572002/glass_liquid_navbar/main/art/light_preview.png) | ![Dark Preview](https://raw.githubusercontent.com/abhay572002/glass_liquid_navbar/main/art/dark_preview.png) | ![Smooth Animation](https://raw.githubusercontent.com/abhay572002/glass_liquid_navbar/main/art/liquid_anim.gif) |
 
 ---
 
 ## ✨ Features
 
-- 🌊 **Liquid Indicator:** Blob stretches & morphs using spring physics.
 - 🌓 **Dual Themes:** Optimized light and dark presets (`LiquidGlassTheme.light()` / `.dark()`).
 - 🪟 **Real Glass Blur:** Authentic frosted-glass depth using `BackdropFilter`.
-- 💫 **Bounce Animation:** Icon-specific spring-bounce on selection.
+- 💫 **Quintic Animation:** Pure, smooth sliding transitions (no jitter or overshoot).
 - 📱 **Safe-Area Aware:** Handles bottom safe-area padding automatically.
+- 🛠️ **Fully Customizable:** Tweak blur, transparency, borders, and shadows.
 
 ---
 
@@ -37,7 +38,7 @@
 
 ```yaml
 dependencies:
-  glass_liquid_navbar: ^0.1.2
+  glass_liquid_navbar: ^0.2.0
 ```
 
 ```dart
@@ -61,9 +62,9 @@ Scaffold(
 
 ```dart
 LiquidGlassNavbar(
-  theme: LiquidGlassTheme.light(), // Or .dark()
   currentIndex: _index,
   onTap: (i) => setState(() => _index = i),
+  // theme: ... (Optional: Auto-detects Light/Dark mode)
   items: const [
     LiquidNavItem(icon: Icons.home_rounded, label: 'Home'),
     LiquidNavItem(icon: Icons.search_rounded, label: 'Search'),
