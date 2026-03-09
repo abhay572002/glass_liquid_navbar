@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- ✨ Added `LiquidGlassTheme.light()` factory for better support of light-themed apps
+- 🌓 Updated HTML preview with a theme toggle (Dark/Light mode)
+- 📝 Improved documentation and code comments
+
 ## 0.1.1
 
 - ✨ Added missing dartdoc for better pub.dev score

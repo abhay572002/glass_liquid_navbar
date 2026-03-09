@@ -5,30 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Liquid Glass Navbar — Preview</title>
 <style>
+  :root {
+    --bg-main: #000;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 30%, #0f1a3a 0%, #000 70%);
+    --phone-bg: linear-gradient(160deg, #1a1a2e 0%, #0d0d1a 100%);
+    --phone-border: rgba(255,255,255,0.12);
+    --glass-bg: rgba(255,255,255,0.08);
+    --glass-border: rgba(255,255,255,0.22);
+    --indicator-bg: radial-gradient(ellipse at 35% 35%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.12) 60%, rgba(255,255,255,0.04) 100%);
+    --indicator-border: rgba(255,255,255,0.28);
+    --tab-unselected: rgba(255,255,255,0.45);
+    --tab-active: rgba(255,255,255,0.95);
+    --text-sub: rgba(255,255,255,0.35);
+    --blob-opacity: 0.45;
+    --phone-shadow: 0 40px 120px rgba(0,0,0,0.8);
+  }
+
+  body.light-theme {
+    --bg-main: #f5f7fa;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 30%, #e0e6ed 0%, #f5f7fa 70%);
+    --phone-bg: linear-gradient(160deg, #ffffff 0%, #f0f2f5 100%);
+    --phone-border: rgba(0,0,0,0.08);
+    --glass-bg: rgba(255,255,255,0.6);
+    --glass-border: rgba(0,0,0,0.06);
+    --indicator-bg: radial-gradient(ellipse at 35% 35%, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.03) 60%, rgba(0,0,0,0.01) 100%);
+    --indicator-border: rgba(0,0,0,0.1);
+    --tab-unselected: rgba(0,0,0,0.35);
+    --tab-active: rgba(0,0,0,0.85);
+    --text-sub: rgba(0,0,0,0.45);
+    --blob-opacity: 0.2;
+    --phone-shadow: 0 40px 100px rgba(0,0,0,0.1);
+  }
+
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
-    background: #000;
+    background: var(--bg-main);
     min-height: 100vh;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    transition: background 0.5s ease;
   }
 
   /* ── Animated background ──────────────────────────────── */
   .bg {
     position: fixed; inset: 0;
-    background: radial-gradient(ellipse 80% 60% at 50% 30%, #0f1a3a 0%, #000 70%);
+    background: var(--bg-gradient);
+    transition: background 0.5s ease;
   }
   .blob {
     position: absolute;
     border-radius: 50%;
     filter: blur(80px);
-    opacity: 0.45;
+    opacity: var(--blob-opacity);
     animation: drift 12s ease-in-out infinite alternate;
+    transition: opacity 0.5s ease;
   }
   .blob-1 { width: 420px; height: 420px; background: #0A4AFF; top: -80px; left: -60px; animation-delay: 0s; }
   .blob-2 { width: 340px; height: 340px; background: #7B2FFF; top: 40px; right: -40px; animation-delay: -4s; }
@@ -44,16 +79,17 @@
     width: 375px;
     height: 720px;
     border-radius: 50px;
-    background: linear-gradient(160deg, #1a1a2e 0%, #0d0d1a 100%);
-    border: 1.5px solid rgba(255,255,255,0.12);
+    background: var(--phone-bg);
+    border: 1.5px solid var(--phone-border);
     box-shadow:
-      0 40px 120px rgba(0,0,0,0.8),
+      var(--phone-shadow),
       0 0 0 8px rgba(255,255,255,0.04),
       inset 0 1px 0 rgba(255,255,255,0.15);
     overflow: hidden;
     display: flex;
     flex-direction: column;
     z-index: 1;
+    transition: background 0.5s ease, border 0.5s ease, box-shadow 0.5s ease;
   }
 
   /* ── Page content ─────────────────────────────────────── */
@@ -83,7 +119,7 @@
   }
   .page-sub {
     font-size: 13px;
-    color: rgba(255,255,255,0.35);
+    color: var(--text-sub);
     letter-spacing: 0.3px;
   }
 
@@ -99,17 +135,17 @@
     height: 72px;
     border-radius: 36px;
     overflow: hidden;
-    /* The actual frosted glass */
-    background: rgba(255,255,255,0.08);
-    border: 1.2px solid rgba(255,255,255,0.22);
+    background: var(--glass-bg);
+    border: 1.2px solid var(--glass-border);
     box-shadow:
-      0 8px 40px rgba(0,0,0,0.4),
+      0 8px 40px rgba(0,0,0,0.2),
       inset 0 1px 0 rgba(255,255,255,0.18),
       inset 0 -1px 0 rgba(255,255,255,0.06);
     backdrop-filter: blur(28px) saturate(180%);
     -webkit-backdrop-filter: blur(28px) saturate(180%);
     display: flex;
     align-items: center;
+    transition: background 0.5s ease, border 0.5s ease;
   }
 
   /* Specular top shine */
@@ -130,19 +166,17 @@
     transform: translateY(-50%);
     height: 52px;
     border-radius: 26px;
-    background: radial-gradient(ellipse at 35% 35%,
-      rgba(255,255,255,0.35) 0%,
-      rgba(255,255,255,0.12) 60%,
-      rgba(255,255,255,0.04) 100%);
-    border: 1px solid rgba(255,255,255,0.28);
+    background: var(--indicator-bg);
+    border: 1px solid var(--indicator-border);
     box-shadow:
-      0 0 20px rgba(255,255,255,0.15),
-      inset 0 1px 0 rgba(255,255,255,0.4);
-    transition: none; /* controlled by JS */
+      0 0 20px rgba(255,255,255,0.1),
+      inset 0 1px 0 rgba(255,255,255,0.2);
+    transition: none;
     pointer-events: none;
     z-index: 1;
     will-change: left, width, transform;
   }
+
   /* Inner shine */
   .indicator::after {
     content: '';
@@ -179,20 +213,20 @@
   .tab-icon {
     font-size: 22px;
     transition: filter .3s ease, transform .35s cubic-bezier(0.34,1.56,0.64,1);
-    filter: brightness(0.55);
+    filter: brightness(0.6);
     will-change: transform, filter;
   }
   .tab-label {
     font-size: 9.5px;
     font-weight: 600;
     letter-spacing: 0.15px;
-    color: rgba(255,255,255,0.45);
+    color: var(--tab-unselected);
     transition: color .25s ease, opacity .25s ease;
     opacity: 0.7;
   }
 
   .tab.active .tab-icon { filter: brightness(1) drop-shadow(0 0 6px rgba(255,255,255,0.6)); }
-  .tab.active .tab-label { color: rgba(255,255,255,0.95); opacity: 1; }
+  .tab.active .tab-label { color: var(--tab-active); opacity: 1; }
 
   /* Badge */
   .badge {
@@ -218,6 +252,35 @@
     to   { transform: scale(1); }
   }
 
+  /* ── Theme Toggle ─────────────────────────────────────── */
+  .theme-toggle {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+  .light-theme .theme-toggle {
+    background: rgba(0,0,0,0.05);
+    border-color: rgba(0,0,0,0.1);
+    color: #333;
+  }
+  .theme-toggle:hover {
+    transform: scale(1.1);
+    background: rgba(255,255,255,0.2);
+  }
+
   /* ── Ripple ───────────────────────────────────────────── */
   .ripple {
     position: absolute;
@@ -227,6 +290,9 @@
     animation: rippleOut .55s ease-out forwards;
     pointer-events: none;
     z-index: 0;
+  }
+  .light-theme .ripple {
+    background: rgba(0,0,0,0.1);
   }
   @keyframes rippleOut {
     to { transform: scale(3.5); opacity: 0; }
@@ -238,14 +304,16 @@
     z-index: 1;
     margin-top: 28px;
     text-align: center;
-    color: rgba(255,255,255,0.3);
+    color: var(--text-sub);
     font-size: 11px;
     letter-spacing: 0.4px;
   }
-  .caption span { color: rgba(255,255,255,0.6); }
+  .caption span { color: var(--tab-active); }
 </style>
 </head>
 <body>
+
+<button class="theme-toggle" id="themeToggle" title="Toggle Theme">🌓</button>
 
 <div class="bg">
   <div class="blob blob-1"></div>
@@ -290,6 +358,12 @@ const indicator = document.getElementById('indicator');
 const pageEl  = document.getElementById('page');
 const pageIcon  = document.getElementById('pageIcon');
 const pageTitle = document.getElementById('pageTitle');
+const themeToggle = document.getElementById('themeToggle');
+
+// ── Theme Toggle Logic ────────────────────────────────────
+themeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('light-theme');
+});
 
 // ── Build tabs ────────────────────────────────────────────
 TABS.forEach((t, i) => {
@@ -321,8 +395,7 @@ function indicatorRect(idx) {
   return { left, width: w };
 }
 
-// Spring interpolation (approximated with JS)
-// We do a custom JS spring for smooth liquid stretch
+// Spring interpolation
 let springPos = 0;      // current visual position (fractional index)
 let springVel = 0;      // velocity
 let targetPos = 0;
@@ -333,13 +406,11 @@ const MASS      = 1;
 function tick(ts) {
   const { slotW } = slotInfo();
 
-  // Spring step (Euler integration, ~60fps)
   const dt = 1 / 60;
   const force = -STIFFNESS * (springPos - targetPos) - DAMPING * springVel;
   springVel += (force / MASS) * dt;
   springPos += springVel * dt;
 
-  // Stretch blob in travel direction
   const travel = targetPos - springPos;
   const speed  = Math.abs(springVel);
   const stretch = 1 + Math.min(speed * 0.012, 0.4);
@@ -354,7 +425,6 @@ function tick(ts) {
   indicator.style.width = w + 'px';
   indicator.style.transform = `translateY(-50%) scaleY(${squeeze})`;
 
-  // Continue until settled
   if (Math.abs(springPos - targetPos) > 0.001 || Math.abs(springVel) > 0.001) {
     animationId = requestAnimationFrame(tick);
   } else {
@@ -379,12 +449,10 @@ function selectTab(i, event) {
   const prev = current;
   current = i;
 
-  // Update tab classes
   tabsEl.querySelectorAll('.tab').forEach((t, idx) => {
     t.classList.toggle('active', idx === i);
   });
 
-  // Bounce selected icon
   const icon = tabsEl.querySelectorAll('.tab-icon')[i];
   icon.style.transition = 'none';
   icon.style.transform = 'scale(1.28)';
@@ -393,7 +461,6 @@ function selectTab(i, event) {
     icon.style.transform = 'scale(1)';
   }, 20);
 
-  // Ripple
   if (event) {
     const tabEl = tabsEl.querySelectorAll('.tab')[i];
     const rect  = tabEl.getBoundingClientRect();
@@ -409,7 +476,6 @@ function selectTab(i, event) {
     setTimeout(() => rip.remove(), 600);
   }
 
-  // Page transition
   pageEl.classList.add('exit');
   setTimeout(() => {
     const t = TABS[i];
@@ -421,17 +487,14 @@ function selectTab(i, event) {
     pageEl.classList.remove('exit');
   }, 220);
 
-  // Spring-physics indicator
   startSpring(i);
 }
 
 // ── Init ──────────────────────────────────────────────────
 window.addEventListener('load', () => {
-  // Set initial page color
   pageEl.style.setProperty('--page-color', TABS[0].color);
   pageTitle.style.color = TABS[0].color;
 
-  // Set initial indicator position
   const r = indicatorRect(0);
   indicator.style.left  = r.left + 'px';
   indicator.style.width = r.width + 'px';

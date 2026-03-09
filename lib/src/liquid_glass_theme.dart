@@ -97,6 +97,51 @@ class LiquidGlassTheme {
   /// The opacity of the specular highlight.
   final double specularHighlightOpacity;
 
+  /// Creates a light-mode variant optimized for bright backgrounds.
+  factory LiquidGlassTheme.light({
+    Color glassColor = const Color(0x99FFFFFF),
+    Color glassBorderColor = const Color(0x1A000000),
+    double glassBlur = 24.0,
+    double borderRadius = 32.0,
+    double borderWidth = 1.0,
+    Color selectedColor = Colors.black,
+    Color unselectedColor = const Color(0x66000000),
+    Color indicatorColor = const Color(0x0D000000),
+    double indicatorBlur = 12.0,
+    double pillHeight = 68.0,
+    double horizontalPadding = 20.0,
+    double bottomSafeAreaPadding = 8.0,
+    double iconSize = 26.0,
+    TextStyle? labelStyle,
+    Color shadowColor = const Color(0x1A000000),
+    double shadowBlurRadius = 30.0,
+    Offset shadowOffset = const Offset(0, 8),
+    bool enableSpecularHighlight = true,
+    double specularHighlightOpacity = 0.05,
+  }) {
+    return LiquidGlassTheme(
+      glassColor: glassColor,
+      glassBorderColor: glassBorderColor,
+      glassBlur: glassBlur,
+      borderRadius: borderRadius,
+      borderWidth: borderWidth,
+      selectedColor: selectedColor,
+      unselectedColor: unselectedColor,
+      indicatorColor: indicatorColor,
+      indicatorBlur: indicatorBlur,
+      pillHeight: pillHeight,
+      horizontalPadding: horizontalPadding,
+      bottomSafeAreaPadding: bottomSafeAreaPadding,
+      iconSize: iconSize,
+      labelStyle: labelStyle,
+      shadowColor: shadowColor,
+      shadowBlurRadius: shadowBlurRadius,
+      shadowOffset: shadowOffset,
+      enableSpecularHighlight: enableSpecularHighlight,
+      specularHighlightOpacity: specularHighlightOpacity,
+    );
+  }
+
   /// Creates a dark-mode variant with deeper glass tinting.
   LiquidGlassTheme.dark({
     Color glassColor = const Color(0x1AFFFFFF),
