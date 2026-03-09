@@ -1,33 +1,46 @@
 # glass_liquid_navbar
 
+[![Pub Version](https://img.shields.io/pub/v/glass_liquid_navbar)](https://pub.dev/packages/glass_liquid_navbar)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Flutter](https://img.shields.io/badge/Flutter-v3.22+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+
 > **iOS 26-inspired liquid glass bottom navigation for Flutter.**
 > Buttery-smooth spring physics, real backdrop blur, and a morphing liquid indicator — zero dependencies beyond Flutter itself.
 
 ---
 
+## 🖼️ Preview
+
+| Light Mode | Dark Mode | Liquid Transition |
+| :---: | :---: | :---: |
+| ![Light Preview](https://raw.githubusercontent.com/abhay572002/glass_liquid_navbar/main/art/light_preview.png) | ![Dark Preview](https://raw.githubusercontent.com/abhay572002/glass_liquid_navbar/main/art/dark_preview.png) | ![Liquid Animation](https://raw.githubusercontent.com/abhay572002/glass_liquid_navbar/main/art/liquid_anim.gif) |
+
+> **Note:** The above images are placeholders. For the best user interaction, [host a web demo](https://abhay572002.github.io/glass_liquid_navbar/)!
+
+---
+
 ## ✨ Features
 
-| Feature | Details |
-|---|---|
-| 🌊 **Liquid indicator** | Blob stretches & morphs as it travels between tabs using spring physics |
-| 🪟 **Real glass blur** | `BackdropFilter` + layered gradients for authentic frosted-glass depth |
-| 💫 **Bounce animation** | Each icon bounces on selection with a tuned spring TweenSequence |
-| 🔵 **Ripple tap feedback** | Radial ripple on every press |
-| 🎨 **Fully themeable** | `LiquidGlassTheme` exposes every visual parameter; ships with light & dark presets |
-| 🏷️ **Animated labels** | Proximity-based colour lerp — labels fade in as the indicator approaches |
-| 🔴 **Badge support** | Dot (count 0) and numeric (count 1–99+) badges per tab |
-| 📱 **Safe-area aware** | Works with `Scaffold(extendBody: true)` for true floating pill feel |
-| ♿ **Accessible** | Semantic labels pass through to screen readers |
-| 0️⃣ **Zero dependencies** | Only `flutter` SDK required |
+- 🌊 **Liquid Indicator:** Blob stretches & morphs as it travels between tabs using spring physics.
+- 🪟 **Real Glass Blur:** `BackdropFilter` + layered gradients for authentic frosted-glass depth.
+- 💫 **Bounce Animation:** Each icon bounces on selection with a tuned spring sequence.
+- 🔵 **Ripple Feedback:** Radial ripple effect on every press.
+- 🎨 **Fully Themeable:** `LiquidGlassTheme` exposes every visual parameter; ships with light & dark presets.
+- 🔴 **Badge Support:** Dot (count 0) and numeric (count 1–99+) badges per tab.
+- 📱 **Safe-Area Aware:** Perfectly handled bottom padding for modern edge-to-edge displays.
 
 ---
 
 ## 🚀 Getting started
 
+1. Add the dependency to your `pubspec.yaml`:
+
 ```yaml
 dependencies:
-  glass_liquid_navbar: ^0.1.0
+  glass_liquid_navbar: ^0.1.1
 ```
+
+2. Import the package:
 
 ```dart
 import 'package:glass_liquid_navbar/glass_liquid_navbar.dart';
@@ -35,22 +48,60 @@ import 'package:glass_liquid_navbar/glass_liquid_navbar.dart';
 
 ---
 
-## 📖 Basic usage
+## ⚠️ Important Configuration
+
+To make the glass blur look realistic, your content must scroll **underneath** the navbar. You **must** set `extendBody: true` in your `Scaffold`:
 
 ```dart
 Scaffold(
-  extendBody: true, // ← lets the bar float over content
-  body: _pages[_index],
+  extendBody: true, // 👈 REQUIRED for the glass blur effect
+  bottomNavigationBar: LiquidGlassNavbar(...),
+  body: ... 
+)
+```
+
+---
+
+## 📖 Basic Usage
+
+```dart
+LiquidGlassNavbar(
+  currentIndex: _index,
+  onTap: (i) => setState(() => _index = i),
+  items: const [
+    LiquidNavItem(icon: Icons.home_rounded,          label: 'Home'),
+    LiquidNavItem(icon: Icons.search_rounded,         label: 'Search'),
+    LiquidNavItem(icon: Icons.add_circle_rounded,     label: 'Create', badge: 0), // 0 = Dot
+    LiquidNavItem(icon: Icons.notifications_rounded,  label: 'Alerts', badge: 3), // >0 = Count
+    LiquidNavItem(icon: Icons.person_rounded,         label: 'Profile'),
+  ],
+)
+```
+
+---
+
+## 🎓 Advanced: Sync with PageView
+
+To create a seamless swiping experience where the navbar follows the page:
+
+```dart
+final PageController _pageController = PageController();
+
+Scaffold(
+  extendBody: true,
+  body: PageView(
+    controller: _pageController,
+    onPageChanged: (i) => setState(() => _currentIndex = i),
+    children: [ ... ],
+  ),
   bottomNavigationBar: LiquidGlassNavbar(
-    currentIndex: _index,
-    onTap: (i) => setState(() => _index = i),
-    items: const [
-      LiquidNavItem(icon: Icons.home_rounded,          label: 'Home'),
-      LiquidNavItem(icon: Icons.search_rounded,         label: 'Search'),
-      LiquidNavItem(icon: Icons.add_circle_rounded,     label: 'Create'),
-      LiquidNavItem(icon: Icons.notifications_rounded,  label: 'Alerts', badge: 3),
-      LiquidNavItem(icon: Icons.person_rounded,         label: 'Profile'),
-    ],
+    currentIndex: _currentIndex,
+    onTap: (i) => _pageController.animateToPage(
+      i, 
+      duration: Duration(milliseconds: 500), 
+      curve: Curves.easeOutQuart,
+    ),
+    items: [ ... ],
   ),
 )
 ```
@@ -59,71 +110,38 @@ Scaffold(
 
 ## 🎨 Theming
 
+Use the pre-built `LiquidGlassTheme.dark()` or create your own:
+
 ```dart
 LiquidGlassNavbar(
-  theme: const LiquidGlassTheme(
-    glassBlur:       28,      // backdrop blur sigma
-    glassColor:      Color(0x30FFFFFF),
-    borderRadius:    34,
-    pillHeight:      72,
-    selectedColor:   Colors.white,
-    unselectedColor: Color(0x60FFFFFF),
-    indicatorColor:  Color(0x40FFFFFF),
-    shadowBlurRadius: 48,
+  theme: LiquidGlassTheme(
+    glassBlur: 30,
+    indicatorColor: Colors.blue.withValues(alpha: 0.3),
+    selectedColor: Colors.blue,
+    pillHeight: 75,
   ),
   ...
 )
 ```
 
-### Dark-mode preset
-
-```dart
-LiquidGlassNavbar(
-  theme: LiquidGlassTheme.dark(),
-  ...
-)
-```
-
 ---
 
-## 🔧 API reference
+## 🔧 API Reference
 
 ### `LiquidGlassNavbar`
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `items` | `List<LiquidNavItem>` | required | 2–6 tabs |
-| `currentIndex` | `int` | required | Active tab index |
-| `onTap` | `ValueChanged<int>` | required | Tab selected callback |
-| `theme` | `LiquidGlassTheme` | `LiquidGlassTheme()` | Visual configuration |
-| `showLabels` | `bool` | `true` | Show text labels |
-| `animationDuration` | `Duration` | `400ms` | Spring animation duration |
-| `floatingOffset` | `double` | `12.0` | Gap above safe-area bottom |
-
-### `LiquidNavItem`
-
-| Parameter | Type | Description |
-|---|---|---|
-| `icon` | `IconData?` | Unselected icon (required if no `customIcon`) |
-| `activeIcon` | `IconData?` | Optional alternate icon when selected |
-| `customIcon` | `Widget?` | Fully custom widget (SVG, image, etc.) |
-| `label` | `String` | Tab label |
-| `badge` | `int?` | `0` = dot, `>0` = count, `null` = hidden |
-
-### `LiquidGlassTheme`
-
-All properties have sensible defaults. Refer to the class dartdoc for the full list.
+| `enableHaptics` | `bool` | `true` | iOS-style light haptic feedback on tap |
+| `animationDuration` | `Duration` | `400ms` | Liquid transition speed |
+| `floatingOffset` | `double` | `12.0` | Gap above the safe area bottom |
+| `showLabels` | `bool` | `true` | Toggle text visibility |
 
 ---
 
-## 🛠️ Tips
+## 🤝 Contributing
 
-- Set `Scaffold(extendBody: true)` so page content scrolls behind the bar — the blur will composite the real content beneath.
-- For a pure dark or AMOLED background, use `LiquidGlassTheme.dark()`.
-- Pair with `PageView` + `PageController` for swipe-to-navigate with synced indicator.
-- Use `activeIcon` to swap to a **filled** variant of the icon when selected (e.g. `Icons.home_outlined` → `Icons.home_rounded`).
-
----
+Contributions are welcome! If you find a bug or have a feature request, please open an [issue](https://github.com/abhay572002/glass_liquid_navbar/issues).
 
 ## 📄 License
 

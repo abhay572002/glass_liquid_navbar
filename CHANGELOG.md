@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- ✨ Added missing dartdoc for better pub.dev score
+- 🚀 Modernized code to use `.withValues()` instead of deprecated `.withOpacity()`
+- 📝 Shortened package description for better formatting on pub.dev
+- 🛠️ Fixed ambiguous re-export of `LiquidGlassNavbar`
+
 ## 0.1.0
 
 - 🚀 Initial release
