@@ -1,15 +1,22 @@
 name: glass_liquid_navbar
 description: >
-  A stunning iOS 26-inspired liquid glass bottom navigation bar with 
-  buttery-smooth animations and frosted glass morphism for Flutter.
-version: 0.2.0
+  An iOS 26-inspired Liquid Glass bottom navigation bar for Flutter with
+  Snell's Law fragment-shader refraction, chromatic dispersion, spring physics,
+  drag-to-scrub gestures, and safe-area awareness.
+version: 0.3.0
 homepage: https://github.com/abhay572002/glass_liquid_navbar
 repository: https://github.com/abhay572002/glass_liquid_navbar
 issue_tracker: https://github.com/abhay572002/glass_liquid_navbar/issues
+topics:
+  - navigation
+  - navbar
+  - glassmorphism
+  - bottom-navigation
+  - ui
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
-  flutter: ">=3.22.0"
+  flutter: ">=3.27.0"
 
 dependencies:
   flutter:
@@ -23,3 +30,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  shaders:
+    - assets/shaders/liquid_glass.frag

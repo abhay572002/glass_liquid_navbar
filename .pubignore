@@ -3,8 +3,10 @@ build/
 .dart_tool/
 .idea/
 
-# Exclude local preview files
+# Exclude local preview, media assets (hosted on GitHub), and root runner entry
 liquid_glass_navbar_preview.html
+lib/main.dart
+art/
 
-# Exclude lock files (optional for packages, but common)
+# Exclude lock files
 pubspec.lock

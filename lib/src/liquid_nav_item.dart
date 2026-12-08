@@ -1,11 +1,10 @@
 import 'package:flutter/widgets.dart';
-import 'liquid_glass_navbar.dart';
 
-/// A single navigation destination in [LiquidGlassNavbar].
+/// A single navigation destination in `LiquidGlassNavbar`.
 ///
 /// Provide either [icon] (an [IconData]) or a fully custom [customIcon] widget.
-/// The [label] is displayed below the icon when the item is selected and
-/// [LiquidGlassNavbar.showLabels] is enabled on the navbar.
+/// The [label] is displayed below the icon when `LiquidGlassNavbar.showLabels`
+/// is enabled.
 class LiquidNavItem {
   /// Creates a navigation item.
   const LiquidNavItem({
@@ -14,24 +13,29 @@ class LiquidNavItem {
     required this.label,
     this.activeIcon,
     this.badge,
+    this.semanticLabel,
   }) : assert(icon != null || customIcon != null,
             'Provide either icon or customIcon.');
 
-  /// Icon shown in the unselected state.
+  /// Icon shown in the unselected state (and selected state if [activeIcon] is null).
   final IconData? icon;
 
-  /// Optional different icon shown when this item is selected.
+  /// Optional alternate icon shown when this item is active/selected.
   final IconData? activeIcon;
 
   /// Fully custom widget used instead of [icon]. Useful for SVGs, images, etc.
   final Widget? customIcon;
 
-  /// Short label shown beneath the icon when selected.
+  /// Short label shown beneath the icon when `showLabels` is `true`.
   final String label;
 
-  /// Optional badge count. Use 0 to show a dot, positive int for a number.
+  /// Optional notification badge count.
   ///
-  /// `0` shows a simple dot.
-  /// `null` hides the badge.
+  /// - `null`: badge is hidden.
+  /// - `0`: renders a compact dot badge.
+  /// - `> 0`: renders a numeric pill badge (capped at `99+`).
   final int? badge;
+
+  /// Optional accessibility label override for screen readers.
+  final String? semanticLabel;
 }
